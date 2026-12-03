@@ -50,16 +50,23 @@ enum SwarmProtocol {
     Download(DownloadRequest),
     #[rpc(tx = oneshot::Sender<()>)]
     WaitIdle(WaitIdleRequest),
+    #[rpc(tx = oneshot::Sender<()>)]
+    Shutdown(ShutdownRequest),
 }
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct WaitIdleRequest;
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct ShutdownRequest;
 
 struct DownloaderActor {
     store: Store,
     pool: Dialer,
     tasks: JoinSet<()>,
     idle_waiters: Vec<irpc::channel::oneshot::Sender<()>>,
+    /// Set by [`Downloader::shutdown`]: no download runs after it.
+    stopped: bool,
 }
 
 /// Live byte counters of one provider attempt.
@@ -192,6 +199,7 @@ impl DownloaderActor {
             pool,
             tasks: JoinSet::new(),
             idle_waiters: Vec::new(),
+            stopped: false,
         }
     }
 
@@ -201,6 +209,26 @@ impl DownloaderActor {
                 msg = rx.recv() => {
                     let Some(msg) = msg else { break };
                     match msg {
+                        SwarmMsg::Download(request) if self.stopped => {
+                            let DownloadMsg { tx, .. } = request;
+                            let refused = DownloadProgressItem::Error(anyerr!("the downloader is shut down"));
+                            tx.send(refused).await.ok();
+                        }
+                        SwarmMsg::Shutdown(ShutdownMsg { tx, .. }) => {
+                            // Cancelled downloads drop their store writes
+                            // while the store is still open; once this
+                            // answers, nothing of this downloader writes to
+                            // the store again.
+                            self.stopped = true;
+                            self.tasks.abort_all();
+                            while let Some(res) = self.tasks.join_next().await {
+                                Self::log_task_result(res);
+                            }
+                            for waiter in self.idle_waiters.drain(..) {
+                                waiter.send(()).await.ok();
+                            }
+                            tx.send(()).await.ok();
+                        }
                         SwarmMsg::Download(request) => {
                             self.spawn(handle_download(
                                 self.store.clone(),
@@ -851,6 +879,19 @@ impl Downloader {
     /// response, where it was idle.
     pub async fn wait_idle(&self) -> irpc::Result<()> {
         self.client.rpc(WaitIdleRequest).await?;
+        Ok(())
+    }
+
+    /// Cancel every in-flight download, wait until each has ended, and refuse
+    /// later ones with an error item.
+    ///
+    /// A download writes into the store as it receives data. Call this before
+    /// shutting the store down: a download still running then finds the store
+    /// gone mid-write, and the store poisons that entry. Shared by every clone
+    /// of this downloader. Returns an error only when the downloader has
+    /// already ended.
+    pub async fn shutdown(&self) -> irpc::Result<()> {
+        self.client.rpc(ShutdownRequest).await?;
         Ok(())
     }
 }
@@ -2452,6 +2493,71 @@ mod tests {
             .accept(crate::ALPN, BlobsProtocol::new(&store, Some(events)))
             .spawn();
         Ok((router, tt.hash, gate))
+    }
+
+    /// `shutdown` cancels a download stalled mid-transfer and returns once it
+    /// has ended, so a store shut down afterwards sees no write from it: the
+    /// partial entry stays readable, not poisoned. Later downloads are refused.
+    #[tokio::test]
+    async fn downloader_shutdown_ends_a_stalled_download_before_returning() -> TestResult<()> {
+        let testdir = tempfile::tempdir()?;
+        let (r3, store3, _, sp3) = node_test_setup_fs(testdir.path().join("consumer")).await?;
+        let data = vec![42u8; 1024 * 1024];
+        let (stall, hash, gate) = throttled_node(&data, 4).await?;
+        sp3.add_endpoint_info(stall.endpoint().addr());
+        let swarm = Downloader::new(&store3, r3.endpoint());
+
+        let mut stream = swarm
+            .download(hash, vec![stall.endpoint().id()])
+            .stream()
+            .await?;
+        let stats = loop {
+            match tokio::time::timeout(BOUND, stream.next()).await? {
+                Some(DownloadProgressItem::TryProvider { stats, .. }) => break stats,
+                Some(_) => {}
+                None => panic!("the download ended"),
+            }
+        };
+        tokio::time::timeout(BOUND, async {
+            while stats.payload_bytes() == 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+            }
+        })
+        .await?;
+
+        // The provider holds the rest forever: only the shutdown ends it.
+        tokio::time::timeout(BOUND, swarm.shutdown()).await??;
+        let ended = tokio::time::timeout(BOUND, async {
+            while let Some(item) = stream.next().await {
+                if let DownloadProgressItem::BytesTransferred { .. } = item {
+                    return false;
+                }
+            }
+            true
+        })
+        .await?;
+        assert!(ended, "the cancelled download reported a finished attempt");
+
+        let status = store3.blobs().status(hash).await?;
+        assert!(
+            !matches!(status, crate::api::blobs::BlobStatus::Complete { .. }),
+            "{status:?}"
+        );
+        // The entry is not poisoned: its partial content can still be read.
+        store3.remote().local(HashAndFormat::raw(hash)).await?;
+
+        let mut refused = swarm
+            .download(hash, vec![stall.endpoint().id()])
+            .stream()
+            .await?;
+        match tokio::time::timeout(BOUND, refused.next()).await? {
+            Some(DownloadProgressItem::Error(err)) => {
+                assert!(err.to_string().contains("shut down"), "{err}")
+            }
+            other => panic!("a download after shutdown must be refused, got {other:?}"),
+        }
+        gate.abort();
+        Ok(())
     }
 
     /// A download dropped while its attempt is mid-transfer never reports the
