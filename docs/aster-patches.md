@@ -23,9 +23,9 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.105.0` (`7a7c410f31`) |
 | Integration branch | `upgrade/iroh-blobs-v0.105.0` (cut from `v0.105.0`; `upgrade/iroh-blobs-v0.104.1`, `upgrade/iroh-blobs-v0.103.1` and `upgrade/iroh-blobs-v0.103` are historical) |
-| Tag | `aster-iroh-blobs-v0.105.1001-p5` (`aster-iroh-blobs-v0.105.1001-p1` is the previous pin) |
-| Pinned commit | `9670bf0099660853fc20abf62254c9a72e552efc` |
-| Crate version | 0.105.1001 (workspace spec `iroh-blobs = "0.105.1001"`) |
+| Tag | `aster-iroh-blobs-v0.105.1002` (`aster-iroh-blobs-v0.105.1001-p5` is the previous pin) |
+| Pinned commit | `8433aefd3268e1cb5333f3ff4ed61fbbc8834e61` |
+| Crate version | 0.105.1002 (workspace spec `iroh-blobs = "0.105.1002"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-blobs.git` |
 
 The fork's own `[patch.crates-io]` (row 5, `9e9ec6f6e`) pins iroh `b010df8a65` (1.5.1001), noq `819373faf` (1.5.1001) and iroh-util `e83da6f8` (0.7.1001-p2), all matching the manifest (`86ef7da0`, the previous `-p1` re-pin, held iroh 1.4.2003, noq 1.4.1002 and iroh-util `f91c1f97`; `da34ac02` held iroh 1.4.2002, noq 1.4.1001 and iroh-util `bfef8edb`). iroh-blobs 0.105.0 requires `irpc = "1.0.0"`, which Aster bridges (one irpc in the graph with iroh-docs). Upstream `v0.104.1` requires iroh-util 0.7.0; `6b4fcfdd` raises the requirement to 0.7.1001 for row 34. The dev-dependency `iroh-mdns-address-lookup` is 0.6 (upstream's), which resolves to the forked iroh, so the graph holds one iroh.
@@ -182,7 +182,15 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1001-p5: re-pin onto iroh 1.5.1003-p1 (2026-12-03), current
+### 0.105.1002: downloader shutdown (2026-12-03), current
+
+| Upstream base | Tag | Pinned commit | Branch |
+|---|---|---|---|
+| `v0.105.0` (`7a7c410f31`) | `aster-iroh-blobs-v0.105.1002` | `8433aefd3268e1cb5333f3ff4ed61fbbc8834e61` | `upgrade/iroh-blobs-v0.105.0` |
+
+- **0.105.1002** (`8433aefd`): `fix/downloader-shutdown` (`0cbb4d9e`, `-x`): a new `Downloader::shutdown()` aborts and joins in-flight downloads before the store closes and refuses later ones (ax-reported: stopping a node hung on an in-flight download). Lib downloader tests 23 passed; the new test fails without the abort; full suite 255 + 3 + 3 green; clippy clean. iroh-docs 0.101.1039 builds on it (`engine-shutdown-ends-downloads` calls `downloader.shutdown()`).
+
+### 0.105.1001-p5: re-pin onto iroh 1.5.1003-p1 (2026-12-03)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
