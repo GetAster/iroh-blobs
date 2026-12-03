@@ -32,6 +32,8 @@ The fork's own `[patch.crates-io]` (row 5, `9e9ec6f6e`) pins iroh `b010df8a65` (
 
 **Re-pin 2026-11-24 (`aster-iroh-blobs-v0.105.1001-p1`, `da0a972e`), supersedes the iroh pin above:** the fork's `[patch.crates-io]` and lock name iroh `b0fac795ec` (Aster iroh 1.5.1002, tag `aster-iroh-v1.5.1002`). iroh 1.5.1002 differs from 1.5.1001 only in manifests: iroh now requires the iroh-relay it ships (iroh ledger row `relay-requirement`). No version change; noq unchanged. Its iroh-util pin stays `e83da6f8`: the util re-pin `489f339d` changes only util's own `[patch.crates-io]`, which Cargo ignores when util is a dependency, so the code built is the same. Aster's `fork_compat` ran the suite on it: 0 failed.
 
+**Re-pin 2026-12-03 (`aster-iroh-blobs-v0.105.1001-p4`, `0d205eaa`), supersedes the pin above:** the fork's `[patch.crates-io]` and lock name iroh `cedd2e0f` (Aster iroh 1.5.1003, tag `aster-iroh-v1.5.1003`), noq `1c5f80cf` (Aster noq 1.5.1002, tag `aster-noq-v1.5.1002`) and iroh-util `1a1ccb97` — the ring-removal wave (defaults on aws-lc-rs). No version change; no source change. `fork_compat` green on it (no crates.io iroh or noq copies in the lock).
+
 Bootstrap pin line for source-tree builds (consumers install a versioned Aster SDK release instead and must not copy this):
 
 ```toml
@@ -180,7 +182,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1001-p2: re-pin onto iroh 1.5.1003 (2026-12-03), current
+### 0.105.1001-p4: re-pin onto iroh 1.5.1003 (2026-12-03), current
+
+| Upstream base | Tag | Pinned commit | Branch |
+|---|---|---|---|
+| `v0.105.0` (`7a7c410f31`) | `aster-iroh-blobs-v0.105.1001-p4` | `0d205eaad395eb0b025e1b1644578a054d5fd6a4` | `upgrade/iroh-blobs-v0.105.0` |
 
 - **p4** (`0d205eaa`): re-pin only, to iroh `cedd2e0f` (1.5.1003) and noq `1c5f80cf` (1.5.1002) — the 2026-12-03 ring-removal wave (defaults on aws-lc-rs). No source change; suite green on the re-pinned stack. Consumer-trial caveat: the tag is suite-qualified, not consumer-trial-qualified (see the iroh fork's 1.5.1003 entry).
 
