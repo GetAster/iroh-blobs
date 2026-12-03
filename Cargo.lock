@@ -841,7 +841,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c54e03a951783e8b327515db3f2a2fd0e3bed362a96b066f341ce66ed49b4ead"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 3.0.6",
 ]
 
 [[package]]
@@ -2036,7 +2036,7 @@ dependencies = [
 [[package]]
 name = "iroh-util"
 version = "0.7.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=e83da6f8605adf071a6a846a0d804fb418b606a6#e83da6f8605adf071a6a846a0d804fb418b606a6"
+source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=1a1ccb974f93a0028a6ba6102ddac115e6a38521#1a1ccb974f93a0028a6ba6102ddac115e6a38521"
 dependencies = [
  "derive_more",
  "iroh",

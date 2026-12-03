@@ -119,4 +119,4 @@ iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "cedd2e0fb7
 noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "1c5f80cf6761a9210c60942f6d996a7eae351cee" }
 noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "1c5f80cf6761a9210c60942f6d996a7eae351cee" }
 noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "1c5f80cf6761a9210c60942f6d996a7eae351cee" }
-iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "e83da6f8605adf071a6a846a0d804fb418b606a6" }
+iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "1a1ccb974f93a0028a6ba6102ddac115e6a38521" }
