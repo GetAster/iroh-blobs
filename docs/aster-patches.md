@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.105.0` (`7a7c410f31`) |
 | Integration branch | `upgrade/iroh-blobs-v0.105.0` (cut from `v0.105.0`; `upgrade/iroh-blobs-v0.104.1`, `upgrade/iroh-blobs-v0.103.1` and `upgrade/iroh-blobs-v0.103` are historical) |
-| Tag | `aster-iroh-blobs-v0.105.1001` (`aster-iroh-blobs-v0.104.2001-p1` is the previous pin) |
-| Pinned commit | `ed663eafa27d2980c0c467c04b6f3d381d7fa5f5` (the head, 34 commits over the tag; the release commit `3a6d7b7bd` is followed by a format commit `47572d4f8` and the no-rpc fix `ed663eafa`) |
+| Tag | `aster-iroh-blobs-v0.105.1001-p2` (`aster-iroh-blobs-v0.105.1001-p1` is the previous pin) |
+| Pinned commit | `0b205e4be81568f49e46c05d1b099e7789518a4a` |
 | Crate version | 0.105.1001 (workspace spec `iroh-blobs = "0.105.1001"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-blobs.git` |
 
@@ -180,7 +180,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1001: upstream v0.105.0 (2026-11-24), current
+### 0.105.1001-p2: re-pin onto iroh 1.5.1003 (2026-12-03), current
+
+- **p2** (`0b205e4b`): re-pin only, to iroh `cedd2e0f` (1.5.1003) and noq `1c5f80cf` (1.5.1002) — the 2026-12-03 ring-removal wave (defaults on aws-lc-rs). No source change; suite green on the re-pinned stack.
+
+### 0.105.1001: upstream v0.105.0 (2026-11-24)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
