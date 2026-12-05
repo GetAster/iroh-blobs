@@ -1728,8 +1728,8 @@ checksum = "007d6e6b91097094791302ccc6cd0588e0700ddac5c6829035bcd71eff4dc433"
 
 [[package]]
 name = "iroh"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "axum",
  "backon",
@@ -1779,8 +1779,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-base"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "curve25519-dalek",
  "data-encoding",
@@ -1855,8 +1855,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-dns"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "arc-swap",
  "cfg_aliases",
@@ -1945,8 +1945,8 @@ dependencies = [
 
 [[package]]
 name = "iroh-relay"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=e3d62a07059bf81fb7f276a9ad362a4eb1b8911c#e3d62a07059bf81fb7f276a9ad362a4eb1b8911c"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/iroh.git?rev=354306a447c2c9ffef3928f447ec84790a2ad6d0#354306a447c2c9ffef3928f447ec84790a2ad6d0"
 dependencies = [
  "blake3",
  "bytes",
@@ -2029,7 +2029,7 @@ dependencies = [
 [[package]]
 name = "iroh-util"
 version = "0.7.1001"
-source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=1a1ccb974f93a0028a6ba6102ddac115e6a38521#1a1ccb974f93a0028a6ba6102ddac115e6a38521"
+source = "git+https://forge.emrul.dev/Aster/iroh-util.git?rev=2eaaf95b636d5ba4537a0472f295551e8b5791d3#2eaaf95b636d5ba4537a0472f295551e8b5791d3"
 dependencies = [
  "derive_more",
  "iroh",
@@ -2569,8 +2569,8 @@ dependencies = [
 
 [[package]]
 name = "noq"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "bytes",
  "cfg_aliases",
@@ -2590,8 +2590,8 @@ dependencies = [
 
 [[package]]
 name = "noq-proto"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "aes-gcm",
  "aws-lc-rs",
@@ -2610,7 +2610,6 @@ dependencies = [
  "rustls-pki-types",
  "rustls-platform-verifier",
  "slab",
- "sorted-index-buffer",
  "thiserror 2.0.21",
  "tinyvec",
  "tracing",
@@ -2619,8 +2618,8 @@ dependencies = [
 
 [[package]]
 name = "noq-udp"
-version = "1.5.1003"
-source = "git+https://forge.emrul.dev/Aster/noq.git?rev=c61de27d93256fff66c12918acabdb18f64391dc#c61de27d93256fff66c12918acabdb18f64391dc"
+version = "1.6.1001"
+source = "git+https://forge.emrul.dev/Aster/noq.git?rev=1f3a09c4aa4c5624829115726089776e73760d0a#1f3a09c4aa4c5624829115726089776e73760d0a"
 dependencies = [
  "cfg_aliases",
  "libc",
@@ -3798,12 +3797,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sorted-index-buffer"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea06cc588e43c632923a55450401b8f25e628131571d4e1baea1bdfdb2b5ed06"
-
-[[package]]
 name = "spez"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4180,27 +4173,30 @@ dependencies = [
 
 [[package]]
 name = "tokio-rustls-acme"
-version = "0.10.0"
+version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14303ebe76ff697adc251341c800c56e7a6a15c53dcd6e45986dbc291e2ae9a4"
+checksum = "e2e2a210c9601ec39aded15a23beba9b2a7be8a41b6615798a20892cac3562e8"
 dependencies = [
  "async-trait",
  "aws-lc-rs",
  "base64 0.23.1",
- "futures",
- "log",
+ "futures-core",
+ "n0-future",
  "num-bigint",
  "pem",
- "proc-macro2",
  "rcgen",
  "reqwest",
  "rustls",
+ "rustls-webpki",
  "serde",
  "serde_json",
+ "tempfile",
  "thiserror 2.0.21",
  "time",
  "tokio",
  "tokio-rustls",
+ "tracing",
+ "url",
  "webpki-roots",
  "x509-parser",
 ]
