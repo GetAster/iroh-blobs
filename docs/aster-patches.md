@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.105.0` (`7a7c410f31`) |
 | Integration branch | `upgrade/iroh-blobs-v0.105.0` (cut from `v0.105.0`; `upgrade/iroh-blobs-v0.104.1`, `upgrade/iroh-blobs-v0.103.1` and `upgrade/iroh-blobs-v0.103` are historical) |
-| Tag | `aster-iroh-blobs-v0.105.1002` (`aster-iroh-blobs-v0.105.1001-p5` is the previous pin) |
-| Pinned commit | `8433aefd3268e1cb5333f3ff4ed61fbbc8834e61` |
+| Tag | `aster-iroh-blobs-v0.105.1002-p1` (previous pin `aster-iroh-blobs-v0.105.1002`) |
+| Pinned commit | `9d44923c0ef5e69a0b6afbd3b3e698dde301cc54` |
 | Crate version | 0.105.1002 (workspace spec `iroh-blobs = "0.105.1002"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-blobs.git` |
 
@@ -34,10 +34,12 @@ The fork's own `[patch.crates-io]` (row 5, `9e9ec6f6e`) pins iroh `b010df8a65` (
 
 **Re-pin 2026-12-03 (`aster-iroh-blobs-v0.105.1001-p5`, `0d205eaa`), supersedes the pin above:** the fork's `[patch.crates-io]` and lock name iroh `cedd2e0f` (Aster iroh 1.5.1003, tag `aster-iroh-v1.5.1003`), noq `1c5f80cf` (Aster noq 1.5.1002, tag `aster-noq-v1.5.1002`) and iroh-util `1a1ccb97` — the ring-removal wave (defaults on aws-lc-rs). No version change; no source change. `fork_compat` green on it (no crates.io iroh or noq copies in the lock).
 
+**Current re-pin (2026-12-05).** The branch updates the patch block and lock for Iroh, Noq and iroh-util. It uses Iroh 1.6.1001 (`354306a447`) and Noq 1.6.1001 (`1f3a09c4a`). The crate version and published source are unchanged. The locked all-features suite passed on macOS 15.5.
+
 Bootstrap pin line for source-tree builds (consumers install a versioned Aster SDK release instead and must not copy this):
 
 ```toml
-iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "ed663eafa27d2980c0c467c04b6f3d381d7fa5f5" }
+iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "9d44923c0ef5e69a0b6afbd3b3e698dde301cc54" }
 ```
 
 ## Patches
@@ -182,7 +184,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1002: downloader shutdown (2026-12-03), current
+### 0.105.1002-p1 (2026-12-05), current
+
+Re-pin `9d44923c0e` to the Iroh and Noq 1.6 wave. Only the standalone patch block and lock changed.
+
+### 0.105.1002: downloader shutdown (2026-12-03)
 
 | Upstream base | Tag | Pinned commit | Branch |
 |---|---|---|---|
