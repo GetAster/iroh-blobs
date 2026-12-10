@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.105.0` (`7a7c410f31`) |
 | Integration branch | `upgrade/iroh-blobs-v0.105.0` (cut from `v0.105.0`; `upgrade/iroh-blobs-v0.104.1`, `upgrade/iroh-blobs-v0.103.1` and `upgrade/iroh-blobs-v0.103` are historical) |
-| Tag | `aster-iroh-blobs-v0.105.1002-p1` (previous pin `aster-iroh-blobs-v0.105.1002`) |
-| Pinned commit | `9d44923c0ef5e69a0b6afbd3b3e698dde301cc54` |
+| Tag | `aster-iroh-blobs-v0.105.1002-p2` (previous pin `aster-iroh-blobs-v0.105.1002-p1`) |
+| Pinned commit | `ad43b7378bcbd5b18d8ab69a90b95e2403f687b6` |
 | Crate version | 0.105.1002 (workspace spec `iroh-blobs = "0.105.1002"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-blobs.git` |
 
@@ -34,12 +34,14 @@ The fork's own `[patch.crates-io]` (row 5, `9e9ec6f6e`) pins iroh `b010df8a65` (
 
 **Re-pin 2026-12-03 (`aster-iroh-blobs-v0.105.1001-p5`, `0d205eaa`), supersedes the pin above:** the fork's `[patch.crates-io]` and lock name iroh `cedd2e0f` (Aster iroh 1.5.1003, tag `aster-iroh-v1.5.1003`), noq `1c5f80cf` (Aster noq 1.5.1002, tag `aster-noq-v1.5.1002`) and iroh-util `1a1ccb97` — the ring-removal wave (defaults on aws-lc-rs). No version change; no source change. `fork_compat` green on it (no crates.io iroh or noq copies in the lock).
 
-**Current re-pin (2026-12-05).** The branch updates the patch block and lock for Iroh, Noq and iroh-util. It uses Iroh 1.6.1001 (`354306a447`) and Noq 1.6.1001 (`1f3a09c4a`). The crate version and published source are unchanged. The locked all-features suite passed on macOS 15.5.
+**Re-pin 2026-12-05 (`aster-iroh-blobs-v0.105.1002-p1`, `9d44923c0e`), supersedes the pin above:** the patch block and lock name Iroh 1.6.1001 (`354306a447`) and Noq 1.6.1001 (`1f3a09c4a`). The crate version and published source are unchanged. The locked all-features suite passed on macOS 15.5.
+
+**Current re-pin (2026-12-10).** The branch updates the patch block and lock for the post-quantum key-exchange wave. It uses Iroh 1.6.1002 (`5cef492d14`) and Noq 1.6.1002 (`ce683fc17`). The crate version and published source are unchanged.
 
 Bootstrap pin line for source-tree builds (consumers install a versioned Aster SDK release instead and must not copy this):
 
 ```toml
-iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "9d44923c0ef5e69a0b6afbd3b3e698dde301cc54" }
+iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "ad43b7378bcbd5b18d8ab69a90b95e2403f687b6" }
 ```
 
 ## Patches
@@ -184,7 +186,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1002-p1 (2026-12-05), current
+### 0.105.1002-p2 (2026-12-10), current
+
+Re-pin `ad43b7378b` to Iroh 1.6.1002 and Noq 1.6.1002, the post-quantum key-exchange wave. Only the standalone patch block and lock changed.
+
+### 0.105.1002-p1 (2026-12-05)
 
 Re-pin `9d44923c0e` to the Iroh and Noq 1.6 wave. Only the standalone patch block and lock changed.
 
