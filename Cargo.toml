@@ -113,10 +113,10 @@ required-features = ["fs-store", "unstable-util"]
 
 # Pin to Aster forks (ledger row 5).
 [patch.crates-io]
-iroh = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-iroh-base = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "74f41d088a07ede8b352c0581ef85487c5ae933e" }
-noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "7f499557a8e2f5f44e306e888bb2b850c1e023d5" }
-iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "0e701b4f71993e5ae083687a408047dc2803b2fb" }
+iroh = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+iroh-base = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+iroh-relay = { git = "https://forge.emrul.dev/Aster/iroh.git", rev = "e0ee9db02fa8ba3e88f681d518df744612b2ebd4" }
+noq = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+noq-udp = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+noq-proto = { git = "https://forge.emrul.dev/Aster/noq.git", rev = "71a6469cde3a66c83efedb1be2b0923bc4fd437a" }
+iroh-util = { git = "https://forge.emrul.dev/Aster/iroh-util.git", rev = "3fe52ea0147bc15f5b400eece179f27a297fe71d" }
