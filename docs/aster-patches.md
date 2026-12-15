@@ -23,8 +23,8 @@ Historical and current tag schemes in this repository:
 |---|---|
 | Upstream base | `v0.105.0` (`7a7c410f31`) |
 | Integration branch | `upgrade/iroh-blobs-v0.105.0` (cut from `v0.105.0`; `upgrade/iroh-blobs-v0.104.1`, `upgrade/iroh-blobs-v0.103.1` and `upgrade/iroh-blobs-v0.103` are historical) |
-| Tag | `aster-iroh-blobs-v0.105.1002-p4` (previous pin `aster-iroh-blobs-v0.105.1002-p3`) |
-| Pinned commit | `cae5466dda35aea913f501432c72c1e5acd686ad` |
+| Tag | `aster-iroh-blobs-v0.105.1002-p5` (previous pin `aster-iroh-blobs-v0.105.1002-p4`) |
+| Pinned commit | `0e7faf8fc1ca91016a8cdd8bd5fd2c3a5f9c27f6` |
 | Crate version | 0.105.1002 (workspace spec `iroh-blobs = "0.105.1002"`) |
 | Source repository | `https://forge.emrul.dev/Aster/iroh-blobs.git` |
 
@@ -40,12 +40,14 @@ The fork's own `[patch.crates-io]` (row 5, `9e9ec6f6e`) pins iroh `b010df8a65` (
 
 **Re-pin 2026-12-14 (`aster-iroh-blobs-v0.105.1002-p3`, `5cb2fa83a3`), supersedes the pin above:** the branch updates the patch block and lock for the iroh 1.7 wave. It uses Iroh 1.7.1001 (`a07353c118`) and Noq 1.7.1001 (`048b53eef1`) and iroh-util `9a318b9397` (`-p10`). The crate version and published source are unchanged. The suite passed (279 passed, 0 failed).
 
-**Current re-pin (2026-12-14, `aster-iroh-blobs-v0.105.1002-p4`, `cae5466dda`).** The branch updates the patch block and lock for the Noq 1.7.1002 release. It uses Iroh 1.7.1001-p1 (`74f41d088a`) and Noq 1.7.1002 (`7f499557a`), and iroh-util 0e701b4f71 (`-p11`). The crate version and published source are unchanged. The suite passed (`cargo test --locked --all-features`: 279 passed, 0 failed).
+**Re-pin 2026-12-14 (`aster-iroh-blobs-v0.105.1002-p4`, `cae5466dda`), supersedes the pin above:** the branch updates the patch block and lock for the Noq 1.7.1002 release. It uses Iroh 1.7.1001-p1 (`74f41d088a`) and Noq 1.7.1002 (`7f499557a`), and iroh-util 0e701b4f71 (`-p11`). The crate version and published source are unchanged. The suite passed (`cargo test --locked --all-features`: 279 passed, 0 failed).
+
+**Current re-pin (2026-12-15, `aster-iroh-blobs-v0.105.1002-p5`, `0e7faf8fc1`).** The branch updates the patch block and lock for the Noq 1.7.1003 release. It uses Iroh 1.7.1001-p2 (`e0ee9db02f`) and Noq 1.7.1003 (`71a6469cd`), and iroh-util 3fe52ea014 (`-p12`). The crate version and published source are unchanged. The suite passed (`cargo test --locked --all-features`: `cargo test --locked --all-features`: 279 passed, 0 failed, 1 ignored).
 
 Bootstrap pin line for source-tree builds (consumers install a versioned Aster SDK release instead and must not copy this):
 
 ```toml
-iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "cae5466dda35aea913f501432c72c1e5acd686ad" }
+iroh-blobs = { git = "https://forge.emrul.dev/Aster/iroh-blobs.git", rev = "0e7faf8fc1ca91016a8cdd8bd5fd2c3a5f9c27f6" }
 ```
 
 ## Patches
@@ -190,7 +192,11 @@ Before the current branch model, fork `main` mirrored upstream `main` and was re
 
 ## History
 
-### 0.105.1002-p4 (2026-12-14), current
+### 0.105.1002-p5 (2026-12-15), current
+
+Re-pin `0e7faf8fc1` to Iroh 1.7.1001-p2 (`e0ee9db02f`), Noq 1.7.1003 (`71a6469cd`) and iroh-util 3fe52ea014 (`-p12`), which carries two BBRv3 fixes (the application-limited marker is renewed after an ACK; the model updates once per complete ACK sample). Only the standalone patch block and lock changed. The suite passed (`cargo test --locked --all-features`: 279 passed, 0 failed, 1 ignored).
+
+### 0.105.1002-p4 (2026-12-14)
 
 Re-pin `cae5466dda` to Iroh 1.7.1001-p1 (`74f41d088a`) and Noq 1.7.1002 (`7f499557a`), and iroh-util 0e701b4f71 (`-p11`), whose Retry integrity tag no longer needs RustCrypto `aes-gcm`. Only the standalone patch block and lock changed. The suite passed (279 passed, 0 failed).
 
